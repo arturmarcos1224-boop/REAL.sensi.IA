@@ -1,0 +1,654 @@
+<!-- =========================
+     TELA INICIAL
+========================= -->
+
+<div class="entry">
+
+<div class="logo">
+REAL SENSI
+</div>
+
+<div class="sub">
+ULTRA GOLD V22
+</div>
+
+<!-- SENHA -->
+
+<input
+type="password"
+id="senha"
+placeholder="DIGITE A SENHA"
+class="senha-input"
+>
+
+<div
+id="erroSenha"
+class="erro-senha"
+>
+SENHA INCORRETA
+</div>
+
+<button
+class="enter"
+onclick="abrirPainel()"
+>
+⚡ ENTRAR
+</button>
+
+</div>
+
+<style>
+
+/* =========================
+   SENHA
+========================= */
+
+.senha-input{
+
+margin-top:25px;
+
+width:280px;
+
+padding:18px;
+
+border-radius:18px;
+
+border:
+1px solid rgba(255,215,0,.2);
+
+background:#111;
+
+color:#fff;
+
+font-size:16px;
+
+text-align:center;
+
+outline:none;
+
+box-shadow:
+0 0 10px rgba(255,215,0,.1);
+
+}
+
+.senha-input:focus{
+
+border-color:#ffd700;
+
+box-shadow:
+0 0 15px rgba(255,215,0,.35);
+
+}
+
+.erro-senha{
+
+display:none;
+
+margin-top:12px;
+
+font-size:14px;
+
+font-weight:700;
+
+color:#ff3b3b;
+
+text-shadow:
+0 0 10px #ff3b3b;
+
+}
+
+</style>
+
+<script>
+
+/* =========================
+   ALVOS
+========================= */
+
+const scans=[
+
+"MP40 PREDADORA",
+"M1014 EVO",
+"AK DRAGÃO",
+"UMP BOOYAH",
+"SCAR TITAN",
+"M1887 ONE PUNCH"
+
+];
+
+/* =========================
+   ABRIR PAINEL
+========================= */
+
+function abrirPainel(){
+
+const senha =
+document.getElementById("senha").value;
+
+const erro =
+document.getElementById("erroSenha");
+
+/* SENHA */
+
+if(senha !== "RS_sensi"){
+
+erro.style.display="block";
+
+navigator.vibrate?.(200);
+
+return;
+
+}
+
+/* ENTRAR */
+
+erro.style.display="none";
+
+document.querySelector(".entry")
+.style.display="none";
+
+document.querySelector(".container")
+.style.display="block";
+
+}
+
+/* =========================
+   DPI
+========================= */
+
+function toggleDpi(){
+
+const usar=
+document.getElementById("usarDpi").value;
+
+document.getElementById("dpiField")
+.style.display=
+usar==="ON"
+?"block"
+:"none";
+
+}
+
+/* =========================
+   PROCESSAR
+========================= */
+
+function processar(){
+
+document.getElementById("loader")
+.style.display="block";
+
+document.getElementById("result")
+.style.display="none";
+
+const armaNome=
+document.getElementById("armaNome");
+
+const scanPercent=
+document.getElementById("scanPercent");
+
+const scanFill=
+document.getElementById("scanFill");
+
+let percent=0;
+
+/* TROCA ARMAS */
+
+let troca=
+setInterval(()=>{
+
+const alvo=
+scans[
+Math.floor(
+Math.random()*scans.length
+)
+];
+
+armaNome.innerText=
+"ESCANEANDO : "+alvo;
+
+},180);
+
+/* SCAN */
+
+let scan=
+setInterval(()=>{
+
+percent+=4;
+
+if(percent>100){
+
+percent=100;
+
+}
+
+scanPercent.innerText=
+percent+"%";
+
+scanFill.style.width=
+percent+"%";
+
+},100);
+
+/* FINAL */
+
+setTimeout(()=>{
+
+clearInterval(troca);
+
+clearInterval(scan);
+
+document.getElementById("loader")
+.style.display="none";
+
+gerar();
+
+},2600);
+
+}
+
+/* =========================
+   BARRAS
+========================= */
+
+function criarBarra(nome,valor){
+
+if(valor>200){
+valor=200;
+}
+
+if(valor<0){
+valor=0;
+}
+
+let largura =
+(valor / 200) * 100;
+
+return`
+
+<div class="sensi-item">
+
+<div class="sensi-info">
+
+<div class="sensi-name">
+${nome}
+</div>
+
+<div class="sensi-number">
+${valor}
+</div>
+
+</div>
+
+<div class="sensi-bar">
+
+<div
+class="sensi-fill"
+style="width:${largura}%"
+></div>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* =========================
+   IA PROFISSIONAL
+========================= */
+
+function gerar(){
+
+const marca =
+document.getElementById("marca")
+.value
+.toLowerCase()
+.trim();
+
+const modelo =
+document.getElementById("modelo")
+.value
+.toLowerCase()
+.trim();
+
+const influenciador =
+document.getElementById("famoso")
+.value
+.toLowerCase()
+.trim();
+
+const tipo =
+document.getElementById("tipo")
+.value;
+
+const modo =
+document.getElementById("modo")
+.value;
+
+const calibragem =
+document.getElementById("calibragem")
+.value;
+
+const dpi =
+Number(
+document.getElementById("dpi").value || 0
+);
+
+/* =========================
+   IDENTIDADE FIXA
+========================= */
+
+let identity =
+marca +
+modelo +
+influenciador +
+tipo +
+modo +
+calibragem +
+dpi;
+
+let seed = 0;
+
+for(let i=0;i<identity.length;i++){
+
+seed +=
+identity.charCodeAt(i)
+* (i+1);
+
+}
+
+/* =========================
+   RANDOM FIXO
+========================= */
+
+function calibrado(min,max,peso=1){
+
+let valor = (
+(seed * peso)
+% (max-min+1)
+) + min;
+
+return Math.floor(valor);
+
+}
+
+/* =========================
+   BASES
+========================= */
+
+let base;
+
+if(tipo==="BAIXA"){
+
+base = {
+
+geral:[118,145],
+red:[110,140],
+mira2:[105,132],
+mira4:[95,125],
+awm:[82,112],
+livre:[75,105],
+botao:[48,54]
+
+};
+
+}
+
+if(tipo==="MEDIA"){
+
+base = {
+
+geral:[145,175],
+red:[138,168],
+mira2:[132,160],
+mira4:[120,150],
+awm:[110,140],
+livre:[100,130],
+botao:[52,60]
+
+};
+
+}
+
+if(tipo==="ALTA"){
+
+base = {
+
+geral:[176,200],
+red:[170,196],
+mira2:[162,190],
+mira4:[150,182],
+awm:[138,170],
+livre:[125,160],
+botao:[58,66]
+
+};
+
+}
+
+/* =========================
+   AJUSTES
+========================= */
+
+let ajusteMarca = 0;
+
+if(marca.includes("samsung")){
+ajusteMarca += 4;
+}
+
+if(marca.includes("xiaomi")){
+ajusteMarca += 7;
+}
+
+if(marca.includes("motorola")){
+ajusteMarca += 2;
+}
+
+if(marca.includes("iphone")){
+ajusteMarca -= 3;
+}
+
+if(marca.includes("realme")){
+ajusteMarca += 5;
+}
+
+/* DPI */
+
+let ajusteDpi = 0;
+
+if(dpi>=700){
+
+ajusteDpi += 8;
+
+}
+
+else if(dpi>=500){
+
+ajusteDpi += 4;
+
+}
+
+else if(dpi<=300 && dpi>0){
+
+ajusteDpi -= 5;
+
+}
+
+/* MODO */
+
+let ajusteModo = 0;
+
+if(modo==="HACKER"){
+
+ajusteModo += 5;
+
+}
+
+if(modo==="ESPECIAL"){
+
+ajusteModo += 3;
+
+}
+
+/* CALIBRAGEM */
+
+let ajusteCalibragem = 0;
+
+if(calibragem.includes("PRO")){
+
+ajusteCalibragem += 5;
+
+}
+
+if(calibragem.includes("CALIBRADA")){
+
+ajusteCalibragem += 3;
+
+}
+
+/* INFLUENCER */
+
+let ajusteInfluencer = 0;
+
+if(
+influenciador.includes("cerol") ||
+influenciador.includes("nobru")
+){
+
+ajusteInfluencer += 4;
+
+}
+
+if(
+influenciador.includes("white")
+){
+
+ajusteInfluencer += 2;
+
+}
+
+/* =========================
+   SENSI FINAL
+========================= */
+
+let sensi = {
+
+geral:
+calibrado(...base.geral,2)
++ ajusteMarca
++ ajusteDpi
++ ajusteModo
++ ajusteCalibragem,
+
+red:
+calibrado(...base.red,3)
++ ajusteMarca
++ ajusteModo
++ ajusteInfluencer,
+
+mira2:
+calibrado(...base.mira2,4)
++ ajusteDpi
++ ajusteCalibragem,
+
+mira4:
+calibrado(...base.mira4,5)
++ ajusteModo,
+
+awm:
+calibrado(...base.awm,6),
+
+livre:
+calibrado(...base.livre,7)
++ ajusteInfluencer,
+
+botao:
+calibrado(...base.botao,8)
+
+};
+
+/* LIMITADOR */
+
+for(let k in sensi){
+
+if(sensi[k] > 200){
+sensi[k] = 200;
+}
+
+if(sensi[k] < 0){
+sensi[k] = 0;
+}
+
+}
+
+/* =========================
+   RESULTADO
+========================= */
+
+document.getElementById("cards")
+.innerHTML=
+
+`
+
+<div class="sensi-box">
+
+<div class="sensi-top">
+
+<div class="sensi-title">
+IA CALIBRADA PRO
+</div>
+
+<div class="sensi-badge">
+⚡ ${tipo}
+</div>
+
+</div>
+
+${criarBarra("GERAL",sensi.geral)}
+
+${criarBarra("PONTO VERMELHO",sensi.red)}
+
+${criarBarra("MIRA 2X",sensi.mira2)}
+
+${criarBarra("MIRA 4X",sensi.mira4)}
+
+${criarBarra("AWM",sensi.awm)}
+
+${criarBarra("OLHADINHA",sensi.livre)}
+
+<div class="fire-box">
+
+<div class="fire-number">
+${sensi.botao}
+</div>
+
+<div class="fire-text">
+BOTÃO ULTRA CALIBRADO
+</div>
+
+</div>
+
+${
+dpi
+?`
+
+<div class="dpi-result">
+DPI ANALISADA : ${dpi}
+</div>
+
+`
+:""
+}
+
+</div>
+
+`;
+
+document.getElementById("result")
+.style.display="block";
+
+}
+
+  </script>
